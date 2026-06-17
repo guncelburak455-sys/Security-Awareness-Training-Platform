@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\setlist{nosep,leftmargin=1.4em}
+
+\title{\vspace{-1.5cm}\textbf{Milestone 3 --- React Project Scaffold}}
+\author{SecureLearn --- Security Awareness Training Platform}
+\date{19.06.2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.7cm}
+
+\section*{Project structure}
+The frontend is a React application created with Vite. Source code lives under
+\texttt{src/} and is organised by responsibility:
+\begin{itemize}
+  \item \texttt{src/main.jsx} --- entry point; mounts React and the router.
+  \item \texttt{src/App.jsx} --- central route definitions.
+  \item \texttt{src/components/} --- reusable UI (\texttt{Navbar},
+        \texttt{Placeholder}).
+  \item \texttt{src/pages/} --- one component per screen (Home, Lessons,
+        Dashboard, Phishing Examples, Not Found).
+  \item \texttt{src/data/} --- mock data (\texttt{lessons.js}) to be replaced
+        by a backend/API later.
+  \item \texttt{src/index.css} --- global styles and design tokens (THWS
+        orange \texttt{\#E87722}).
+\end{itemize}
+
+\section*{Key components and views already implemented}
+At this scaffold stage only the Home screen is fully built; the remaining
+sections exist as navigational placeholders and will be implemented in
+milestone~4.5.
+\begin{itemize}
+  \item \textbf{Navbar} --- shared top navigation with the four sections from
+        the design draft (Home, Lessons, Dashboard, Phishing Examples),
+        collapsing into a hamburger menu below 768\,px.
+  \item \textbf{Home (complete)} --- hero section, statistics cards,
+        lesson-topic grid (from mock data) and a progress bar.
+  \item \textbf{Placeholder} --- reusable component shown on the Lessons,
+        Dashboard and Phishing Examples routes, confirming that navigation
+        works while the real screens are still to come.
+\end{itemize}
+
+\section*{Technical decisions made so far}
+\begin{itemize}
+  \item \textbf{Vite + React} for a fast dev server and a simple build.
+  \item \textbf{React Router} for client-side routing between the four
+        sections, with a 404 fallback route.
+  \item \textbf{Plain CSS with design tokens} instead of a UI framework, to
+        keep the scaffold transparent and explainable.
+  \item \textbf{Mock data modules} so the UI can be built independently of any
+        backend, matching the design's session-based (no-login) approach.
+\end{itemize}
+
+\section*{Open issues and next steps (milestone 4.5)}
+\begin{itemize}
+  \item Build the Lessons screen and the interactive quiz flow.
+  \item Implement the Dashboard (metrics, charts, achievements) and the
+        Phishing Examples master--detail screen.
+  \item Persist progress (React state / local storage) for the Dashboard.
+  \item Later (4.6): connect to a backend or public API for lessons and
+        scoring, and refine responsiveness and accessibility.
+\end{itemize}
+
+\vspace{0.4cm}
+
+\end{document}
