@@ -82,9 +82,3 @@ npm run preview   # preview the production build locally
 | Çağatay Emre Bingöl   | 10013538        | cagatayemre.binguel@study.thws.de    |
 | Burak İnce            | 6824027         | burak.ince@study.thws.de             |
 | Berkant Demiroğlu     | 6824008         | berkant.demiroglu@study.thws.de      |
-
-## AI acknowledgement
-
-AI tooling (Claude) was used to support the scaffold setup and wording. All
-project-specific decisions were made and reviewed by the team, and the code is
-understood by the team and explainable in the code interview.

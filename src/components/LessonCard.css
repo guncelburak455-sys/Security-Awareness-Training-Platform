@@ -1,0 +1,52 @@
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lesson-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lesson-card-icon {
+  font-size: 1.6rem;
+}
+
+.lesson-card-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.lesson-card-status.is-completed {
+  color: var(--color-success);
+}
+
+.lesson-card-status.is-pending {
+  color: var(--color-text-muted);
+}
+
+.lesson-card-title {
+  font-size: 1.05rem;
+}
+
+.lesson-card-desc {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+  flex: 1;
+}
+
+.lesson-card-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin: 0.25rem 0 0.75rem;
+}
+
+/* Button stretches full width at the bottom of the card */
+.lesson-card .btn {
+  width: 100%;
+}
