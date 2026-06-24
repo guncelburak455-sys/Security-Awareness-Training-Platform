@@ -1,15 +1,12 @@
 import { lessons } from '../data/lessons.js'
+import { lessonContent } from '../data/lessonContent.js'
 import LessonCard from '../components/LessonCard.jsx'
 import './Lessons.css'
 
 export default function Lessons() {
-  // Sequential progression: the first lesson that is not yet completed is the
-  // "available" one (Start Lesson). Everything after it is locked (Coming Soon).
-  const firstAvailableIndex = lessons.findIndex((l) => l.status !== 'completed')
-
-  const getState = (lesson, index) => {
+  const getState = (lesson) => {
     if (lesson.status === 'completed') return 'completed'
-    if (index === firstAvailableIndex) return 'available'
+    if (lessonContent[lesson.id]) return 'available'
     return 'locked'
   }
 
@@ -30,11 +27,11 @@ export default function Lessons() {
       </div>
 
       <div className="lessons-grid">
-        {lessons.map((lesson, index) => (
+        {lessons.map((lesson) => (
           <LessonCard
             key={lesson.id}
             lesson={lesson}
-            state={getState(lesson, index)}
+            state={getState(lesson)}
           />
         ))}
       </div>

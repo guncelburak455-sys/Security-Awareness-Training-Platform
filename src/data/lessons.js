@@ -1,14 +1,14 @@
 // Mock lesson data. In a later milestone this can be replaced by a backend/API.
 export const lessons = [
   {
-    id: 'phishing',
-    title: 'Phishing Awareness',
-    icon: '🎣',
+    id: 'web-exploitation',
+    title: 'Web Exploitation',
+    icon: '🌐',
     description:
-      'Learn to identify and avoid phishing attempts through email, SMS, and social media.',
+      'Learn how common web application weaknesses are abused and how to reduce risk.',
     duration: 15,
     questions: 5,
-    status: 'completed',
+    status: 'not-started',
   },
   {
     id: 'passwords',
@@ -18,7 +18,7 @@ export const lessons = [
       'Best practices for creating strong passwords and managing them securely.',
     duration: 12,
     questions: 5,
-    status: 'completed',
+    status: 'not-started',
   },
   {
     id: 'social-engineering',
