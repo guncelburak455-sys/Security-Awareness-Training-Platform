@@ -2,6 +2,10 @@
 // Only lessons that have content here show the interactive flow; the others
 // fall back to a "coming soon" message in LessonDetail.
 export const lessonContent = {
+  // Web Exploitation lesson:
+  // Added 5 teaching pages about common web application attack concepts and
+  // 5 quiz questions to check basic understanding of web exploitation risks.
+  // Co-authored-by: Öykü
   'web-exploitation': {
     pages: [
       {
@@ -134,6 +138,10 @@ export const lessonContent = {
       },
     ],
   },
+  // Password Security lesson:
+  // Added 5 teaching pages about strong passwords, password managers, MFA, and
+  // safe password habits, plus 5 quiz questions for learner review.
+  // Co-authored-by: Öykü
   passwords: {
     pages: [
       {
