@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\setlist{nosep,leftmargin=1.4em}
+
+\title{\vspace{-1.5cm}\textbf{Milestone 4 --- React Prototype with Components}}
+\author{SecureLearn --- Security Awareness Training Platform}
+\date{26.06.2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.7cm}
+
+\section*{What is already working}
+The prototype now covers the full learning flow from the design draft
+(Home $\rightarrow$ Lessons $\rightarrow$ Lesson Detail $\rightarrow$ Quiz
+$\rightarrow$ Dashboard) with real, persistent user interaction.
+\begin{itemize}
+  \item \textbf{Home} --- hero section, statistics, lesson-topic grid and a
+        progress bar.
+  \item \textbf{Lessons} --- card-based list rendered from data. Each card
+        shows status (completed / available / locked); completion is read from
+        the learner's real progress.
+  \item \textbf{Lesson Detail} --- an interactive flow with five teaching pages
+        followed by a five-question quiz, then a results page with the score and
+        an explanation for each question. Several lessons have full content
+        (Social Engineering, Web Exploitation, Password Security).
+  \item \textbf{Phishing Examples} --- master--detail layout with example
+        emails, difficulty badges and a ``Show/Hide Red Flags'' toggle.
+  \item \textbf{Dashboard} --- metric cards, a weekly-activity chart, a circular
+        overall-progress indicator, recent activity and achievements --- all
+        computed from real progress.
+  \item \textbf{Progress tracking} --- quiz results (score and real time spent)
+        are saved in the browser via \texttt{localStorage}, so progress
+        survives a page reload and updates the Lessons and Dashboard views.
+\end{itemize}
+
+\section*{What is still incomplete}
+\begin{itemize}
+  \item Not all lessons have full teaching/quiz content yet.
+  \item There is no backend or external API; all data is local. Asynchronous
+        communication is planned for the final milestone (4.6).
+  \item Some dashboard metrics (e.g. achievements) are intentionally simple.
+  \item Responsiveness and accessibility will be refined further.
+\end{itemize}
+
+\section*{Relation to the design draft}
+The implementation follows the design draft closely:
+\begin{itemize}
+  \item The four top-level sections and the orange THWS theme
+        (\texttt{\#E87722}) match the design.
+  \item The navigation flow (Home, Lessons, Lesson Detail, Quiz, Dashboard,
+        Phishing Examples) is implemented as described.
+  \item The sequential / availability logic for lessons and the master--detail
+        phishing screen reflect the documented key design decisions.
+  \item Session-based progress with no login --- exactly as planned --- is now
+        realised with React state and \texttt{localStorage}.
+\end{itemize}
+
+\section*{Technical notes}
+Built with React, Vite and React Router. The code is component-based
+(\texttt{Navbar}, \texttt{LessonCard}, page components) with mock data modules
+and a small progress module separated from the UI.
+
+\end{document}

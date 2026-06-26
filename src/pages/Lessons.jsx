@@ -1,16 +1,17 @@
 import { lessons } from '../data/lessons.js'
 import { lessonContent } from '../data/lessonContent.js'
+import { isLessonCompleted } from '../data/progress.js'
 import LessonCard from '../components/LessonCard.jsx'
 import './Lessons.css'
 
 export default function Lessons() {
   const getState = (lesson) => {
-    if (lesson.status === 'completed') return 'completed'
+    if (isLessonCompleted(lesson.id)) return 'completed'
     if (lessonContent[lesson.id]) return 'available'
     return 'locked'
   }
 
-  const completed = lessons.filter((l) => l.status === 'completed').length
+  const completed = lessons.filter((l) => isLessonCompleted(l.id)).length
 
   return (
     <div className="page">

@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { lessons } from '../data/lessons.js'
 import { lessonContent } from '../data/lessonContent.js'
+import { saveQuizResult } from '../data/progress.js'
 import './LessonDetail.css'
 
 export default function LessonDetail() {
@@ -16,6 +17,8 @@ export default function LessonDetail() {
   const [answers, setAnswers] = useState(
     content ? Array(content.quiz.length).fill(null) : [],
   )
+  // When the lesson was opened — used to measure real time spent.
+  const startedAt = useRef(Date.now())
 
   // ----- guards -----
   if (!lesson) {
@@ -160,7 +163,13 @@ export default function LessonDetail() {
           {isLast ? (
             <button
               className="btn btn-primary"
-              onClick={() => setStage('result')}
+              onClick={() => {
+                const timeSpentSec = Math.round(
+                  (Date.now() - startedAt.current) / 1000,
+                )
+                saveQuizResult(lessonId, score, quiz.length, timeSpentSec)
+                setStage('result')
+              }}
               disabled={selected === null}
             >
               Finish
