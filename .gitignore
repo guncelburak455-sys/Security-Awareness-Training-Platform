@@ -22,3 +22,9 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+
+# LaTeX sources & build artifacts (only the generated PDFs are committed)
+*.tex
+*.aux
+*.log
+*.out
