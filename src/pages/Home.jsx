@@ -1,17 +1,31 @@
 import { Link } from 'react-router-dom'
-import { lessons } from '../data/lessons.js'
+import useFetch from '../hooks/useFetch.js'
+import { isLessonCompleted } from '../data/progress.js'
+import DataStatus from '../components/DataStatus.jsx'
 import './Home.css'
 
-const stats = [
-  { label: 'Lessons', value: '5' },
-  { label: 'Quiz Questions', value: '25+' },
-  { label: 'Phishing Examples', value: '10+' },
-  { label: 'Progress Tracking', value: 'Live' },
-]
-
 export default function Home() {
-  const completed = lessons.filter((l) => l.status === 'completed').length
+  const { data: lessons, loading, error } = useFetch('/api/lessons.json')
+  const { data: phishingEmails } = useFetch('/api/phishing-emails.json')
+
+  if (loading || error) {
+    return (
+      <div className="page">
+        <DataStatus loading={loading} error={error} />
+      </div>
+    )
+  }
+
+  const completed = lessons.filter((l) => isLessonCompleted(l.id)).length
   const progress = Math.round((completed / lessons.length) * 100)
+  const totalQuestions = lessons.reduce((sum, l) => sum + l.questions, 0)
+
+  const stats = [
+    { label: 'Lessons', value: `${lessons.length}` },
+    { label: 'Quiz Questions', value: `${totalQuestions}` },
+    { label: 'Phishing Examples', value: `${phishingEmails?.length ?? '…'}` },
+    { label: 'Progress Tracking', value: 'Live' },
+  ]
 
   return (
     <div className="page">

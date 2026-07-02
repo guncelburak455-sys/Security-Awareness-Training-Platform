@@ -1,10 +1,27 @@
-import { lessons } from '../data/lessons.js'
-import { lessonContent } from '../data/lessonContent.js'
+import useFetch from '../hooks/useFetch.js'
 import { isLessonCompleted } from '../data/progress.js'
 import LessonCard from '../components/LessonCard.jsx'
+import DataStatus from '../components/DataStatus.jsx'
 import './Lessons.css'
 
 export default function Lessons() {
+  const lessonsReq = useFetch('/api/lessons.json')
+  const contentReq = useFetch('/api/lesson-content.json')
+
+  const loading = lessonsReq.loading || contentReq.loading
+  const error = lessonsReq.error || contentReq.error
+
+  if (loading || error) {
+    return (
+      <div className="page">
+        <DataStatus loading={loading} error={error} />
+      </div>
+    )
+  }
+
+  const lessons = lessonsReq.data
+  const lessonContent = contentReq.data
+
   const getState = (lesson) => {
     if (isLessonCompleted(lesson.id)) return 'completed'
     if (lessonContent[lesson.id]) return 'available'

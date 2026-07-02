@@ -1,0 +1,753 @@
+{
+  "_authorship": "Lesson content: web-exploitation and passwords authored by Öykü; social-engineering, safe-browsing, mobile-safety, xss by the team.",
+  "web-exploitation": {
+    "pages": [
+      {
+        "title": "What is Web Exploitation?",
+        "paragraphs": [
+          "Web exploitation means abusing weaknesses in websites, web applications, or APIs. Attackers look for places where the application trusts input too much, exposes data, or allows actions without the right checks.",
+          "The goal is often to steal data, take over accounts, change content, or move deeper into a company system."
+        ],
+        "bullets": [
+          "Targets websites, forms, APIs, sessions, and server logic.",
+          "Often starts with normal-looking input such as text, links, or uploaded files.",
+          "Can affect confidentiality, integrity, and availability."
+        ]
+      },
+      {
+        "title": "Input Validation and Injection",
+        "paragraphs": [
+          "Many attacks begin when an application accepts user input and uses it in an unsafe way. If input is treated as code or a command, attackers may change how the application behaves.",
+          "SQL injection is a common example: unsafe database queries can allow an attacker to read, change, or delete data."
+        ],
+        "bullets": [
+          "Validate input on the server, not only in the browser.",
+          "Use safe query methods instead of building database commands with raw text.",
+          "Reject unexpected file types, formats, and values.",
+          "Treat every field, header, cookie, and API parameter as untrusted."
+        ]
+      },
+      {
+        "title": "Cross-Site Scripting",
+        "paragraphs": [
+          "Cross-site scripting, often called XSS, happens when a website displays attacker-controlled script to other users. The malicious script runs in the victim browser as if it came from the trusted website.",
+          "XSS can steal session data, change what a user sees, or perform actions in the user account."
+        ],
+        "bullets": [
+          "Escape user-generated content before showing it on a page.",
+          "Avoid inserting raw HTML from untrusted sources.",
+          "Use framework protections correctly instead of bypassing them.",
+          "Apply Content Security Policy as an extra layer of defence."
+        ]
+      },
+      {
+        "title": "Authentication and Access Control",
+        "paragraphs": [
+          "Authentication checks who a user is. Access control checks what that user is allowed to do. Web exploitation often succeeds when an application mixes up these two ideas or forgets to check permissions on the server.",
+          "For example, changing an ID in a URL should not let a user view another person's invoice, profile, or private file."
+        ],
+        "bullets": [
+          "Check permissions on every sensitive request.",
+          "Do not rely on hidden buttons or disabled frontend controls for security.",
+          "Use secure session handling and expire sessions when needed.",
+          "Log unusual access attempts for investigation."
+        ]
+      },
+      {
+        "title": "Reducing Web Application Risk",
+        "paragraphs": [
+          "Good web security combines secure coding, careful configuration, testing, and monitoring. No single control is enough, but layered protections make exploitation much harder.",
+          "Teams should keep dependencies updated, review risky changes, test common attack paths, and respond quickly when vulnerabilities are reported."
+        ],
+        "bullets": [
+          "Keep frameworks, packages, and server software updated.",
+          "Use HTTPS, secure cookies, and sensible security headers.",
+          "Run code reviews and security tests for important features.",
+          "Collect logs and alerts for suspicious behaviour.",
+          "Provide a clear process for reporting security issues."
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "question": "What does web exploitation usually target?",
+        "options": [
+          "Only desktop antivirus settings",
+          "Weaknesses in websites, web applications, or APIs",
+          "Printer ink levels",
+          "The colour theme of a website"
+        ],
+        "answer": 1,
+        "explanation": "Web exploitation focuses on weaknesses in web applications, APIs, forms, sessions, and server logic."
+      },
+      {
+        "question": "Why is unsafe input handling dangerous?",
+        "options": [
+          "It can make buttons look too large",
+          "It can let attacker input change commands, queries, or page behaviour",
+          "It always blocks legitimate users",
+          "It only affects static images"
+        ],
+        "answer": 1,
+        "explanation": "If input is used unsafely, attackers may influence database queries, commands, or content shown to users."
+      },
+      {
+        "question": "What is cross-site scripting (XSS)?",
+        "options": [
+          "A browser running attacker-controlled script from a trusted website context",
+          "A password manager feature",
+          "A network cable problem",
+          "A method for compressing images"
+        ],
+        "answer": 0,
+        "explanation": "XSS occurs when malicious script runs in a victim browser through a trusted website."
+      },
+      {
+        "question": "A user changes an ID in the URL and can view another user's private file. What is the main problem?",
+        "options": [
+          "Missing or broken access control",
+          "Too many colours in the interface",
+          "A slow internet connection",
+          "A weak screen brightness setting"
+        ],
+        "answer": 0,
+        "explanation": "The server must check whether the user is allowed to access each sensitive resource."
+      },
+      {
+        "question": "Which action helps reduce web application risk?",
+        "options": [
+          "Ignoring dependency updates",
+          "Trusting all browser-side checks as security controls",
+          "Using secure coding, updates, testing, monitoring, and clear reporting",
+          "Removing all logs from the system"
+        ],
+        "answer": 2,
+        "explanation": "Layered controls such as secure coding, updates, testing, monitoring, and reporting make exploitation harder."
+      }
+    ]
+  },
+  "passwords": {
+    "pages": [
+      {
+        "title": "Why Password Security Matters",
+        "paragraphs": [
+          "Passwords are often the first barrier between an attacker and your accounts. If one password is weak, reused, or shared, a single leak can become access to email, work tools, banking, or personal files.",
+          "Good password habits reduce the chance that a stolen database, a guessed login, or a phishing page turns into a full account takeover."
+        ],
+        "bullets": [
+          "A password protects identity, data, and access rights.",
+          "Reused passwords allow one breach to affect many accounts.",
+          "Strong passwords buy time against guessing and automated attacks."
+        ]
+      },
+      {
+        "title": "What Makes a Password Strong?",
+        "paragraphs": [
+          "A strong password is long, unique, and difficult to predict. Length matters more than complicated substitutions like replacing an \"a\" with \"@\", because attackers already test common tricks.",
+          "A passphrase made from several unrelated words can be easier to remember and harder to guess than a short password full of symbols."
+        ],
+        "bullets": [
+          "Use at least 14 characters whenever possible.",
+          "Avoid names, birthdays, company names, keyboard patterns, and common words.",
+          "Prefer unique passphrases such as several unrelated words.",
+          "Do not rely on obvious substitutions like \"P@ssw0rd\"."
+        ]
+      },
+      {
+        "title": "Use a Password Manager",
+        "paragraphs": [
+          "A password manager stores your passwords in an encrypted vault. This lets you use a different strong password for every account without memorising all of them.",
+          "You only need to remember one very strong master password. The manager can also help you spot fake websites, because it will only autofill on the correct domain."
+        ],
+        "bullets": [
+          "Generate long, random passwords for each account.",
+          "Store passwords in an encrypted vault instead of notes or spreadsheets.",
+          "Use a strong master password and protect the manager with multi-factor authentication.",
+          "Review reused or weak passwords when the manager warns you."
+        ]
+      },
+      {
+        "title": "Multi-Factor Authentication",
+        "paragraphs": [
+          "Multi-factor authentication, or MFA, adds another check after the password. Even if an attacker learns your password, they still need the second factor to sign in.",
+          "Authenticator apps and security keys are generally safer than SMS codes, because phone numbers can be stolen or redirected through SIM swap attacks."
+        ],
+        "bullets": [
+          "Enable MFA on email, banking, cloud storage, and work accounts first.",
+          "Prefer authenticator apps or hardware security keys when available.",
+          "Save recovery codes somewhere secure.",
+          "Never share one-time codes with anyone, including people claiming to be support."
+        ]
+      },
+      {
+        "title": "Safe Password Habits",
+        "paragraphs": [
+          "Password security is also about daily behaviour. Attackers often try to trick you into giving away a password instead of guessing it.",
+          "Pause before entering credentials on a link from an email or message. Open the service through a saved bookmark or type the official address yourself."
+        ],
+        "bullets": [
+          "Never share passwords in chat, email, or over the phone.",
+          "Change a password immediately if you suspect it was exposed.",
+          "Do not reuse work passwords for personal services.",
+          "Check the website address before signing in.",
+          "Report suspicious login prompts or unexpected MFA requests."
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Which password habit creates the biggest risk after one website is breached?",
+        "options": [
+          "Using a password manager",
+          "Reusing the same password on many accounts",
+          "Making passwords longer than 14 characters",
+          "Enabling multi-factor authentication"
+        ],
+        "answer": 1,
+        "explanation": "If the same password is reused, attackers can try it on email, work tools, banking, and other services."
+      },
+      {
+        "question": "Which option is usually the strongest password approach?",
+        "options": [
+          "A short word with common substitutions like P@ssw0rd",
+          "Your pet name plus your birth year",
+          "A long, unique passphrase made from unrelated words",
+          "The same complex password used everywhere"
+        ],
+        "answer": 2,
+        "explanation": "Long and unique passwords or passphrases are harder to guess and safer than predictable patterns."
+      },
+      {
+        "question": "Why is a password manager useful?",
+        "options": [
+          "It lets you safely reuse one password everywhere",
+          "It creates and stores unique strong passwords for each account",
+          "It removes the need for multi-factor authentication",
+          "It makes short passwords impossible to steal"
+        ],
+        "answer": 1,
+        "explanation": "A password manager helps generate and store different strong passwords so you do not have to memorise them all."
+      },
+      {
+        "question": "What should you do if someone asks for your one-time MFA code?",
+        "options": [
+          "Share it if they say they are from support",
+          "Send it only by email",
+          "Never share it and report the request if it seems suspicious",
+          "Post it in the team chat so others can verify it"
+        ],
+        "answer": 2,
+        "explanation": "One-time codes are login secrets. Legitimate support teams should not ask you to share them."
+      },
+      {
+        "question": "What is the safest way to sign in after receiving an unexpected login email?",
+        "options": [
+          "Click the link immediately before it expires",
+          "Reply to the email with your password",
+          "Open the official website yourself and check the account there",
+          "Forward the email to friends for advice"
+        ],
+        "answer": 2,
+        "explanation": "Opening the official website yourself avoids fake links and helps you verify whether the alert is real."
+      }
+    ]
+  },
+  "social-engineering": {
+    "pages": [
+      {
+        "title": "What is Social Engineering?",
+        "paragraphs": [
+          "Social engineering is the art of manipulating people into giving up confidential information or performing actions that compromise security. Instead of attacking computers, attackers attack the human — often the weakest link.",
+          "Rather than breaking through a firewall, a social engineer simply tricks someone into opening the door for them."
+        ],
+        "bullets": [
+          "Targets people, not just technology",
+          "Relies on trust, fear, and habit",
+          "Can happen by email, phone, text, or in person"
+        ]
+      },
+      {
+        "title": "Common Tactics",
+        "paragraphs": [
+          "Social engineers use several well-known techniques. Recognising them is the first step to resisting them."
+        ],
+        "bullets": [
+          "Pretexting — inventing a believable scenario (e.g. pretending to be IT support).",
+          "Baiting — leaving infected USB sticks or offering tempting free downloads.",
+          "Tailgating — following an employee through a secure door.",
+          "Quid pro quo — offering a \"service\" in exchange for information."
+        ]
+      },
+      {
+        "title": "Phishing and Its Variants",
+        "paragraphs": [
+          "Phishing is the most common form of social engineering. It comes in several variants depending on the channel used."
+        ],
+        "bullets": [
+          "Phishing — fraudulent emails that look legitimate.",
+          "Spear phishing — targeted at a specific person or company.",
+          "Vishing — voice phishing carried out over the phone.",
+          "Smishing — phishing via SMS text messages."
+        ]
+      },
+      {
+        "title": "Psychological Triggers",
+        "paragraphs": [
+          "Attackers exploit predictable human emotions to bypass rational thinking. Knowing the triggers helps you pause and stay in control."
+        ],
+        "bullets": [
+          "Authority — pretending to be a boss, bank, or official.",
+          "Urgency — \"act now or your account will be closed\".",
+          "Fear — threats of fines, account loss, or getting in trouble.",
+          "Curiosity — \"click to see who viewed your profile\".",
+          "Trust — impersonating a colleague or a friend."
+        ]
+      },
+      {
+        "title": "How to Protect Yourself",
+        "paragraphs": [
+          "You do not need to be a security expert. A few simple habits stop most attacks."
+        ],
+        "bullets": [
+          "Slow down — urgency is a red flag, not a reason to rush.",
+          "Verify identity through an independent channel (call back on an official number).",
+          "Never share passwords or one-time codes — legitimate organisations never ask.",
+          "Hover over links before clicking; check the real sender address.",
+          "Report anything suspicious to your IT or security team."
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "question": "What is the main target of a social engineering attack?",
+        "options": [
+          "Firewalls and servers",
+          "People and their trust",
+          "Network cables",
+          "Antivirus software"
+        ],
+        "answer": 1,
+        "explanation": "Social engineering targets the human element — manipulating people rather than breaking technology."
+      },
+      {
+        "question": "An attacker calls pretending to be from IT support and asks for your password. Which tactic is this?",
+        "options": [
+          "Baiting",
+          "Tailgating",
+          "Pretexting",
+          "Smishing"
+        ],
+        "answer": 2,
+        "explanation": "Inventing a believable scenario (fake IT support) to gain trust is called pretexting."
+      },
+      {
+        "question": "Which of these is an example of 'smishing'?",
+        "options": [
+          "A fraudulent phone call",
+          "A phishing email",
+          "A phishing SMS text message",
+          "A USB stick left in a parking lot"
+        ],
+        "answer": 2,
+        "explanation": "Smishing is phishing carried out through SMS text messages."
+      },
+      {
+        "question": "An email says 'Your account will be closed in 1 hour unless you verify now!' Which trigger is being used?",
+        "options": [
+          "Curiosity",
+          "Urgency",
+          "Authority",
+          "Reward"
+        ],
+        "answer": 1,
+        "explanation": "Creating false time pressure ('act now') is the urgency trigger, designed to stop you thinking clearly."
+      },
+      {
+        "question": "What is the safest response to an unexpected request for sensitive information?",
+        "options": [
+          "Reply quickly so you don't get in trouble",
+          "Click the link to check if it's real",
+          "Verify through an independent, official channel",
+          "Forward it to all your colleagues"
+        ],
+        "answer": 2,
+        "explanation": "Always verify via an independent channel — for example, call the organisation back on a known official number."
+      }
+    ]
+  },
+  "safe-browsing": {
+    "pages": [
+      {
+        "title": "Why Safe Browsing Matters",
+        "paragraphs": [
+          "The browser is the most used application on most devices — and therefore a favourite attack path. Malicious websites try to steal credentials, install malware, or trick you into payments.",
+          "A single careless click can be enough. Safe browsing is mostly about small habits that make dangerous pages easy to spot and avoid."
+        ],
+        "bullets": [
+          "Fake websites imitate banks, shops, and login pages.",
+          "Some pages attack the browser itself through outdated software.",
+          "Links from emails, ads, and social media deserve extra suspicion."
+        ]
+      },
+      {
+        "title": "Checking URLs and Connections",
+        "paragraphs": [
+          "Attackers register look-alike domains that differ from the real one by a single character — a technique called typosquatting.",
+          "The HTTPS padlock only means the connection is encrypted. It does not mean the website is trustworthy: phishing sites use HTTPS too."
+        ],
+        "bullets": [
+          "Read the domain carefully: the real domain is right before the first single \"/\".",
+          "Watch for swapped characters such as \"paypa1.com\" or \"g00gle.com\".",
+          "HTTPS = encrypted, not \"safe\" or \"official\".",
+          "When in doubt, type the address yourself or use a bookmark."
+        ]
+      },
+      {
+        "title": "Downloads and Browser Extensions",
+        "paragraphs": [
+          "Malware often arrives disguised as free software, cracked games, or fake update prompts. A classic trick is a pop-up claiming your browser or a plugin is outdated.",
+          "Browser extensions can read and change everything on the pages you visit, so each one you install is a matter of trust."
+        ],
+        "bullets": [
+          "Download software only from official websites or stores.",
+          "Real browser updates come from the browser settings, not from pop-ups.",
+          "Install few extensions and review the permissions they request.",
+          "Remove extensions you no longer use."
+        ]
+      },
+      {
+        "title": "Public Wi-Fi and Tracking",
+        "paragraphs": [
+          "On open Wi-Fi networks other people may be able to observe or manipulate your traffic. Sensitive tasks like banking are better done elsewhere.",
+          "Private/incognito mode only prevents local history from being saved — it does not make you anonymous or protect you from malicious sites."
+        ],
+        "bullets": [
+          "Avoid logging into important accounts on open Wi-Fi.",
+          "Prefer your mobile hotspot or a trusted VPN when travelling.",
+          "Always log out of accounts on shared or public computers.",
+          "Private mode is for local privacy, not for security."
+        ]
+      },
+      {
+        "title": "Everyday Safe Browsing Habits",
+        "paragraphs": [
+          "Good habits protect you more reliably than any single tool. Keep software current and stay sceptical of pressure and \"too good to be true\" offers.",
+          "A password manager also protects you from fake sites: it refuses to auto-fill your password on a domain it does not recognise."
+        ],
+        "bullets": [
+          "Keep the browser and operating system updated.",
+          "Use a password manager — it will not fill passwords on look-alike domains.",
+          "Close pop-ups that pressure you to act immediately.",
+          "Report suspicious pages to your IT or security team."
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "question": "What does the HTTPS padlock in the address bar actually guarantee?",
+        "options": [
+          "The website is official and trustworthy",
+          "The connection to the site is encrypted",
+          "The website contains no malware",
+          "The website has been approved by the government"
+        ],
+        "answer": 1,
+        "explanation": "HTTPS only encrypts the connection. Phishing sites can and do use HTTPS as well."
+      },
+      {
+        "question": "A link leads to \"paypa1.com\" instead of \"paypal.com\". What is this technique called?",
+        "options": [
+          "A mirror server",
+          "A look-alike / typosquatting domain",
+          "A browser update",
+          "A secure redirect"
+        ],
+        "answer": 1,
+        "explanation": "Attackers register domains that differ by one character to imitate trusted brands."
+      },
+      {
+        "question": "A pop-up says: \"Your browser is outdated — click here to update now!\" What should you do?",
+        "options": [
+          "Click it quickly to stay secure",
+          "Enter your password to confirm the update",
+          "Close the pop-up and update through the browser’s own settings",
+          "Disable all security settings first"
+        ],
+        "answer": 2,
+        "explanation": "Fake update pop-ups are a classic malware trick. Real updates come from the browser itself."
+      },
+      {
+        "question": "Which activity is riskiest on an open public Wi-Fi network?",
+        "options": [
+          "Reading a news website",
+          "Checking the weather",
+          "Logging into your online banking",
+          "Looking at a map"
+        ],
+        "answer": 2,
+        "explanation": "On open networks traffic can be observed or manipulated — avoid sensitive logins there."
+      },
+      {
+        "question": "How does a password manager help against phishing websites?",
+        "options": [
+          "It makes your passwords shorter",
+          "It refuses to auto-fill credentials on an unknown or look-alike domain",
+          "It blocks all advertisements",
+          "It speeds up the internet connection"
+        ],
+        "answer": 1,
+        "explanation": "A password manager matches saved logins to the exact domain, so a fake domain gets nothing."
+      }
+    ]
+  },
+  "mobile-safety": {
+    "pages": [
+      {
+        "title": "Why Mobile Devices Are Attractive Targets",
+        "paragraphs": [
+          "A smartphone holds email, banking apps, two-factor codes, photos, contacts, and your location — all in one always-online device.",
+          "Small screens also hide many warning signs: shortened URLs, hidden sender addresses, and rushed taps make phishing easier on mobile."
+        ],
+        "bullets": [
+          "One device gives access to many accounts at once.",
+          "Mobile screens hide details that would look suspicious on a desktop.",
+          "Apps run with broad access to data and sensors."
+        ]
+      },
+      {
+        "title": "Apps and Permissions",
+        "paragraphs": [
+          "Most mobile malware arrives through apps — fake versions of popular apps, or apps installed from outside the official stores.",
+          "Permissions decide what an app can see and do. A permission that does not match the app’s purpose is a red flag."
+        ],
+        "bullets": [
+          "Install apps only from the official app stores.",
+          "Ask yourself: does a flashlight app really need your contacts?",
+          "Review permissions after installing and remove unused apps.",
+          "Be wary of \"free\" versions of normally paid apps."
+        ]
+      },
+      {
+        "title": "Locks, Updates and Backups",
+        "paragraphs": [
+          "A strong screen lock and up-to-date software close most doors for attackers and thieves.",
+          "Backups do not prevent an incident, but they turn a disaster into an inconvenience."
+        ],
+        "bullets": [
+          "Use a strong PIN or biometrics — not 0000 or 1234.",
+          "Enable automatic updates for the system and apps.",
+          "Turn on find-my-device features.",
+          "Back up your data regularly."
+        ]
+      },
+      {
+        "title": "Networks, Bluetooth and Charging",
+        "paragraphs": [
+          "Open Wi-Fi and unknown Bluetooth connections expand the attack surface of your device — switch them off when you do not need them.",
+          "Public USB charging ports can in rare cases be abused to access a connected device (\"juice jacking\"). A wall plug or your own power bank avoids the issue entirely."
+        ],
+        "bullets": [
+          "Avoid sensitive logins on open Wi-Fi networks.",
+          "Turn off Wi-Fi and Bluetooth when not in use.",
+          "Prefer a normal power socket or your own power bank.",
+          "Decline unexpected Bluetooth pairing requests."
+        ]
+      },
+      {
+        "title": "Smishing and Lost Devices",
+        "paragraphs": [
+          "Phishing by SMS (\"smishing\") is common on mobile: fake delivery notifications, bank warnings, or prize messages that push you to tap a link.",
+          "Prepare for loss or theft in advance: know how to locate, lock, and wipe your device remotely."
+        ],
+        "bullets": [
+          "Do not tap links in unexpected SMS messages — open the official app instead.",
+          "If the device is lost: lock it remotely and change important passwords.",
+          "Set a SIM PIN so the card cannot simply be moved to another phone.",
+          "Inform your provider and, for work devices, your IT department."
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Why are smartphones especially valuable targets for attackers?",
+        "options": [
+          "They are more expensive than laptops",
+          "They hold email, banking, two-factor codes, and personal data in one place",
+          "They have smaller batteries",
+          "They cannot run antivirus software"
+        ],
+        "answer": 1,
+        "explanation": "A single phone often unlocks many accounts — email, banking, and two-factor codes included."
+      },
+      {
+        "question": "A flashlight app requests access to your contacts and microphone. What is the correct reaction?",
+        "options": [
+          "Grant it — all apps need permissions",
+          "Be suspicious: the permissions do not match the app’s purpose",
+          "Uninstall the operating system",
+          "Restart the phone and grant everything"
+        ],
+        "answer": 1,
+        "explanation": "Permissions should match what the app actually does. Mismatched requests are a classic warning sign."
+      },
+      {
+        "question": "Which combination protects a phone best in everyday use?",
+        "options": [
+          "Strong screen lock, automatic updates, apps from official stores",
+          "No screen lock, so you can react faster",
+          "Installing as many security apps as possible from unknown sources",
+          "Keeping Bluetooth always on"
+        ],
+        "answer": 0,
+        "explanation": "Screen lock, updates, and official app sources close the most common attack paths."
+      },
+      {
+        "question": "What is \"smishing\"?",
+        "options": [
+          "A way to clean your touchscreen",
+          "Phishing carried out through SMS text messages",
+          "A Bluetooth attack",
+          "A type of battery damage"
+        ],
+        "answer": 1,
+        "explanation": "Smishing is phishing via SMS — fake delivery notices and bank alerts are typical examples."
+      },
+      {
+        "question": "Your phone is lost. What should you do first?",
+        "options": [
+          "Wait a few days to see if it comes back",
+          "Post your phone number publicly and ask for help",
+          "Lock it remotely via find-my-device and change important passwords",
+          "Buy the same model so nobody notices"
+        ],
+        "answer": 2,
+        "explanation": "Remote lock plus changing key passwords limits what a thief can access."
+      }
+    ]
+  },
+  "xss": {
+    "pages": [
+      {
+        "title": "What is Cross-Site Scripting?",
+        "paragraphs": [
+          "Cross-site scripting (XSS) is a vulnerability where an attacker gets their own script to run inside a trusted website — in the browsers of that site’s users.",
+          "The browser cannot tell the malicious script apart from the site’s real code, so it runs with the full trust of the page. XSS has been one of the most common web vulnerabilities for years."
+        ],
+        "bullets": [
+          "The attack targets the users of a site, not the server itself.",
+          "It happens when user input ends up in a page without proper escaping.",
+          "The injected script runs with the permissions of the visited site."
+        ]
+      },
+      {
+        "title": "The Three Main Types",
+        "paragraphs": [
+          "XSS comes in three main variants, depending on where the malicious script lives."
+        ],
+        "bullets": [
+          "Reflected XSS — the script is hidden in a crafted link and runs when the victim opens it.",
+          "Stored XSS — the script is saved on the server (e.g. in a comment) and attacks every visitor; usually the most dangerous type.",
+          "DOM-based XSS — the page’s own JavaScript builds HTML from untrusted data in the browser; the payload may never reach the server.",
+          "In all three cases the script executes in the victim’s browser."
+        ]
+      },
+      {
+        "title": "What Attackers Can Do With XSS",
+        "paragraphs": [
+          "Because the injected script runs inside your session on the site, it can do almost anything you can do there."
+        ],
+        "bullets": [
+          "Steal session cookies or tokens and take over the account.",
+          "Perform actions in your name — change settings, send messages.",
+          "Show a fake login form to capture your password.",
+          "Modify or deface the page content.",
+          "Spread further by injecting itself into more pages (XSS worms)."
+        ]
+      },
+      {
+        "title": "How Developers Prevent XSS",
+        "paragraphs": [
+          "The core rule: treat all user input as data, never as code. Escape it whenever it is written into a page.",
+          "Modern frameworks help a lot. React, for example, escapes values in JSX by default — which is one reason this project is safe against basic XSS unless that protection is deliberately bypassed."
+        ],
+        "bullets": [
+          "Escape/encode output everywhere user data appears in HTML.",
+          "In React, avoid dangerouslySetInnerHTML — the name is a warning.",
+          "Validate and sanitise input on the server.",
+          "Use a Content Security Policy (CSP) as an extra layer.",
+          "Mark session cookies as HttpOnly so scripts cannot read them."
+        ]
+      },
+      {
+        "title": "XSS and You as a User",
+        "paragraphs": [
+          "Fixing XSS is the site owner’s job, but users can reduce their personal risk."
+        ],
+        "bullets": [
+          "Be careful with long, strange-looking links — reflected XSS hides in URLs.",
+          "Keep your browser updated; modern browsers block some attacks.",
+          "Log out of important accounts when you are done.",
+          "Use two-factor authentication — a stolen session or password alone is then worth less.",
+          "Report strange site behaviour (unexpected pop-ups, changed content)."
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "question": "What happens in a cross-site scripting (XSS) attack?",
+        "options": [
+          "The attacker physically steals the web server",
+          "Attacker-controlled script runs in users’ browsers through a trusted website",
+          "The website’s domain name is deleted",
+          "The internet connection is encrypted twice"
+        ],
+        "answer": 1,
+        "explanation": "XSS injects malicious script into a trusted page, and victims’ browsers execute it as site code."
+      },
+      {
+        "question": "Which XSS type is stored on the server and attacks every visitor of a page?",
+        "options": [
+          "Reflected XSS",
+          "Stored XSS",
+          "DOM-based XSS",
+          "Offline XSS"
+        ],
+        "answer": 1,
+        "explanation": "Stored XSS is saved (e.g. in a comment or profile) and served to all visitors, making it especially dangerous."
+      },
+      {
+        "question": "What can an attacker typically steal with XSS to take over an account?",
+        "options": [
+          "The victim’s screen brightness settings",
+          "Session cookies or tokens",
+          "The server’s power supply",
+          "The website’s CSS files"
+        ],
+        "answer": 1,
+        "explanation": "With access to session cookies or tokens, the attacker can act as the logged-in victim."
+      },
+      {
+        "question": "How does React help protect against XSS by default?",
+        "options": [
+          "It blocks all user input",
+          "It escapes values rendered in JSX, so they are treated as text, not code",
+          "It hides the website from attackers",
+          "It disables JavaScript in the browser"
+        ],
+        "answer": 1,
+        "explanation": "React escapes rendered values automatically; danger mainly appears when developers bypass this (e.g. dangerouslySetInnerHTML)."
+      },
+      {
+        "question": "Which cookie setting prevents scripts from reading a session cookie?",
+        "options": [
+          "Secure",
+          "HttpOnly",
+          "SameSite=None",
+          "MaxAge=0"
+        ],
+        "answer": 1,
+        "explanation": "HttpOnly cookies are not accessible to JavaScript, which limits what stolen-script attacks can read."
+      }
+    ]
+  }
+}

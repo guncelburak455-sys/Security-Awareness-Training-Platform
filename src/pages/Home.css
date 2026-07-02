@@ -70,10 +70,10 @@
   margin-bottom: 1rem;
 }
 
-/* Topic grid: 5 cols -> 2 (tablet) -> 1 (mobile), per design draft */
+/* Topic grid: fluid columns -> 2 (tablet) -> 1 (mobile), per design draft */
 .topic-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 1rem;
   margin-bottom: 2.5rem;
 }

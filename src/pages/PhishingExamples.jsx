@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { phishingEmails } from '../data/phishingEmails.js'
+import useFetch from '../hooks/useFetch.js'
+import DataStatus from '../components/DataStatus.jsx'
 import './PhishingExamples.css'
 
 const typeIcons = {
@@ -8,10 +9,21 @@ const typeIcons = {
 }
 
 export default function PhishingExamples() {
-  const [selectedId, setSelectedId] = useState(phishingEmails[0].id)
+  const { data: phishingEmails, loading, error } = useFetch('/api/phishing-emails.json')
+  const [selectedId, setSelectedId] = useState(null)
   const [showRedFlags, setShowRedFlags] = useState(false)
 
-  const selected = phishingEmails.find((e) => e.id === selectedId)
+  if (loading || error) {
+    return (
+      <div className="page">
+        <DataStatus loading={loading} error={error} />
+      </div>
+    )
+  }
+
+  // Default to the first email until the user picks one.
+  const selected =
+    phishingEmails.find((e) => e.id === selectedId) || phishingEmails[0]
 
   const handleSelect = (id) => {
     setSelectedId(id)

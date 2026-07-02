@@ -41,37 +41,46 @@ npm run preview   # preview the production build locally
 ```
 .
 ├── index.html              # HTML entry point
-├── public/                 # static assets (favicon)
+├── public/
+│   └── api/                # mocked JSON "API" fetched at runtime
+│       ├── lessons.json
+│       ├── lesson-content.json
+│       └── phishing-emails.json
 ├── src/
 │   ├── main.jsx            # app entry, mounts React + Router
 │   ├── App.jsx             # route definitions
 │   ├── index.css           # global styles & design tokens
+│   ├── hooks/
+│   │   └── useFetch.js     # custom hook: async data loading with cache
 │   ├── components/         # reusable UI components
 │   │   ├── Navbar.jsx      # top navigation (responsive)
-│   │   └── Placeholder.jsx # stub shown on not-yet-built screens
+│   │   ├── LessonCard.jsx  # lesson card with status
+│   │   └── DataStatus.jsx  # loading spinner / error message
 │   ├── pages/              # one component per route/screen
-│   │   ├── Home.jsx        # fully implemented
-│   │   ├── Lessons.jsx     # placeholder (built in 4.5)
-│   │   ├── Dashboard.jsx   # placeholder (built in 4.5)
-│   │   ├── PhishingExamples.jsx  # placeholder (built in 4.5)
+│   │   ├── Home.jsx
+│   │   ├── Lessons.jsx
+│   │   ├── LessonDetail.jsx  # teaching pages + quiz + results
+│   │   ├── Dashboard.jsx
+│   │   ├── PhishingExamples.jsx
 │   │   └── NotFound.jsx
-│   └── data/               # mock data (to be replaced by a backend later)
-│       └── lessons.js
+│   └── data/
+│       └── progress.js     # progress persistence (localStorage)
 └── design-draft.pdf        # design document (milestone-2)
 ```
 
 ## Screens & routes
 
-> At this scaffold stage only **Home** is fully implemented. The other routes
-> render a placeholder so navigation can be demonstrated; they will be built in
-> milestone 4.5.
+All data is loaded asynchronously (`fetch` + custom `useFetch` hook) from the
+mocked JSON API under `public/api/`, with loading and error states. Quiz
+results and time spent are persisted in `localStorage`.
 
-| Route        | Screen            | Status                                    |
-| ------------ | ----------------- | ----------------------------------------- |
-| `/`          | Home              | ✅ Hero, stats, lesson topics, progress    |
-| `/lessons`   | Lessons           | Placeholder (built in 4.5)                |
-| `/dashboard` | Dashboard         | Placeholder (built in 4.5)                |
-| `/phishing`  | Phishing Examples | Placeholder (built in 4.5)                |
+| Route                | Screen            | Description                                   |
+| -------------------- | ----------------- | --------------------------------------------- |
+| `/`                  | Home              | Hero, live stats, lesson topics, progress bar |
+| `/lessons`           | Lessons           | Lesson cards with completion/availability     |
+| `/lessons/:lessonId` | Lesson Detail     | 5 teaching pages → quiz → results with review |
+| `/dashboard`         | Dashboard         | Metrics, weekly chart, achievements           |
+| `/phishing`          | Phishing Examples | Master–detail emails with red-flag toggle     |
 
 ## Project team
 

@@ -1,5 +1,6 @@
-import { lessons } from '../data/lessons.js'
+import useFetch from '../hooks/useFetch.js'
 import { getProgress, resetProgress } from '../data/progress.js'
+import DataStatus from '../components/DataStatus.jsx'
 import './Dashboard.css'
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -16,6 +17,16 @@ function timeAgo(iso) {
 }
 
 export default function Dashboard() {
+  const { data: lessons, loading, error } = useFetch('/api/lessons.json')
+
+  if (loading || error) {
+    return (
+      <div className="page">
+        <DataStatus loading={loading} error={error} />
+      </div>
+    )
+  }
+
   const { quizScores } = getProgress()
   const entries = Object.entries(quizScores) // [lessonId, {score, total, completedAt}]
 

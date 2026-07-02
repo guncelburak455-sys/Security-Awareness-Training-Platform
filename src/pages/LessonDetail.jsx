@@ -1,24 +1,42 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { lessons } from '../data/lessons.js'
-import { lessonContent } from '../data/lessonContent.js'
+import useFetch from '../hooks/useFetch.js'
 import { saveQuizResult } from '../data/progress.js'
+import DataStatus from '../components/DataStatus.jsx'
 import './LessonDetail.css'
 
 export default function LessonDetail() {
   const { lessonId } = useParams()
-  const lesson = lessons.find((l) => l.id === lessonId)
-  const content = lessonContent[lessonId]
+  const lessonsReq = useFetch('/api/lessons.json')
+  const contentReq = useFetch('/api/lesson-content.json')
 
   // Flow state
   const [stage, setStage] = useState('learn') // 'learn' | 'quiz' | 'result'
   const [learnPage, setLearnPage] = useState(0)
   const [quizIndex, setQuizIndex] = useState(0)
-  const [answers, setAnswers] = useState(
-    content ? Array(content.quiz.length).fill(null) : [],
-  )
+  const [answers, setAnswers] = useState([])
   // When the lesson was opened — used to measure real time spent.
   const startedAt = useRef(Date.now())
+
+  const content = contentReq.data?.[lessonId]
+
+  // Once the quiz content arrives, prepare one answer slot per question.
+  useEffect(() => {
+    if (content) setAnswers(Array(content.quiz.length).fill(null))
+  }, [content])
+
+  const loading = lessonsReq.loading || contentReq.loading
+  const error = lessonsReq.error || contentReq.error
+
+  if (loading || error) {
+    return (
+      <div className="page">
+        <DataStatus loading={loading} error={error} />
+      </div>
+    )
+  }
+
+  const lesson = lessonsReq.data.find((l) => l.id === lessonId)
 
   // ----- guards -----
   if (!lesson) {
@@ -127,7 +145,7 @@ export default function LessonDetail() {
   // ----- QUIZ stage -----
   if (stage === 'quiz') {
     const q = quiz[quizIndex]
-    const selected = answers[quizIndex]
+    const selected = answers[quizIndex] ?? null
     const isLast = quizIndex === quiz.length - 1
     return (
       <div className="page lesson-detail">

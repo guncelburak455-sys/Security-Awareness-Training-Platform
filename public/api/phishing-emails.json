@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "type": "EMAIL",
+    "subject": "Urgent: Your Account Will Be Suspended",
+    "sender": "security@paypa1-support.com",
+    "senderDisplay": "PayPal Security Team",
+    "difficulty": "Easy",
+    "body": "Dear valued customer,\n\nWe have detected suspicious activity on your account. To prevent suspension, please verify your identity immediately by clicking the link below:\n\nhttps://paypa1-secure-login.com/verify\n\nFailure to verify within 24 hours will result in permanent account closure.\n\nBest regards,\nPayPal Security Team",
+    "redFlags": [
+      "Suspicious sender email (paypa1 instead of paypal)",
+      "Creates urgency and fear",
+      "Suspicious link domain (paypa1-secure-login.com)",
+      "Threatens account closure",
+      "Generic greeting \"Dear valued customer\""
+    ]
+  },
+  {
+    "id": 2,
+    "type": "EMAIL",
+    "subject": "You've Won a Prize!",
+    "sender": "lottery@amazon-winner.net",
+    "senderDisplay": "Amazon Rewards",
+    "difficulty": "Easy",
+    "body": "Congratulations!\n\nYou have been selected as the winner of our monthly Amazon customer loyalty program. You have won a $1,000 Amazon Gift Card!\n\nTo claim your prize, click here:\nhttps://amazon-winner.net/claim-prize?id=8827\n\nYou must claim within 48 hours or your prize will be forfeited.\n\nAmazon Customer Loyalty Team",
+    "redFlags": [
+      "Too good to be true offer",
+      "Fake sender domain (amazon-winner.net)",
+      "Creates urgency with time limit",
+      "You never entered a lottery",
+      "Suspicious claim link"
+    ]
+  },
+  {
+    "id": 3,
+    "type": "SMS",
+    "subject": "Package Delivery Failed",
+    "sender": "+1 (555) 0123",
+    "senderDisplay": "Unknown Number",
+    "difficulty": "Medium",
+    "body": "FedEx: Your package #FX-8841923 could not be delivered due to an incomplete address. \n\nPlease update your delivery information at:\nhttps://fedex-redelivery.tracking-update.com/info\n\nIf not updated within 12 hours, your package will be returned to sender.",
+    "redFlags": [
+      "Unexpected package notification",
+      "Suspicious URL (not official FedEx domain)",
+      "Urgency with 12-hour deadline",
+      "No specific package details provided",
+      "SMS from unknown number"
+    ]
+  },
+  {
+    "id": 4,
+    "type": "EMAIL",
+    "subject": "IT Department: Password Reset Required",
+    "sender": "it-support@yourcompany-secure.com",
+    "senderDisplay": "IT Support",
+    "difficulty": "Medium",
+    "body": "Hello Employee,\n\nAs part of our quarterly security audit, all employees are required to reset their passwords immediately.\n\nPlease click the link below to reset your password:\nhttps://yourcompany-secure.com/password-reset\n\nYour current password will expire in 4 hours. Failure to reset will result in account lockout.\n\nNote: You will need to enter your current password to verify your identity.\n\nBest regards,\nIT Support Team",
+    "redFlags": [
+      "Spoofed internal domain (yourcompany-secure.com)",
+      "Asks for current password",
+      "Creates false urgency",
+      "Generic \"Hello Employee\" greeting",
+      "Unusual password reset procedure"
+    ]
+  },
+  {
+    "id": 5,
+    "type": "EMAIL",
+    "subject": "Invoice from Trusted Vendor",
+    "sender": "accounts@acme-supplies.com",
+    "senderDisplay": "ACME Supplies",
+    "difficulty": "Hard",
+    "body": "Hi,\n\nPlease find attached the invoice #INV-2024-0892 for the recent order placed on June 15th.\n\nAmount due: $4,250.00\nPayment terms: Net 30\nDue date: July 15, 2024\n\nPlease process this payment at your earliest convenience. If you have any questions about this invoice, please don't hesitate to contact us.\n\nYou can also pay online: https://acme-supplies-payment.com/inv/0892\n\nKind regards,\nSarah Mitchell\nAccounts Receivable\nACME Supplies Ltd.",
+    "redFlags": [
+      "Unexpected invoice you didn't order",
+      "Payment link goes to suspicious domain",
+      "Pressure to pay quickly",
+      "No prior business relationship verified",
+      "Attachment could contain malware",
+      "Looks very professional - harder to detect"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "EMAIL",
+    "subject": "Shared Document: Q3 Financial Report",
+    "sender": "noreply@docs-google-drive.com",
+    "senderDisplay": "Google Drive",
+    "difficulty": "Hard",
+    "body": "John Smith has shared a document with you.\n\n\"Q3 Financial Report - Confidential\"\n\nThis document requires your review and approval before the board meeting on Friday.\n\nOpen Document:\nhttps://docs-google-drive.com/shared/d/q3-financial-report\n\nThis link will expire in 24 hours for security purposes.\n\nGoogle Drive - Keep everything. Share anything.",
+    "redFlags": [
+      "Fake Google domain (docs-google-drive.com instead of drive.google.com)",
+      "Creates urgency with expiring link",
+      "References a specific person to build trust",
+      "Mimics legitimate Google Drive notification",
+      "Confidential tag to entice opening",
+      "Professional formatting mimics real Google emails"
+    ]
+  }
+]
