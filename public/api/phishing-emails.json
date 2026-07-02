@@ -96,5 +96,56 @@
       "Confidential tag to entice opening",
       "Professional formatting mimics real Google emails"
     ]
+  },
+  {
+    "id": 7,
+    "type": "EMAIL",
+    "subject": "Re: Quick task before my flight",
+    "sender": "m.weber@secure-mail-corp.com",
+    "senderDisplay": "Michael Weber, CEO",
+    "difficulty": "Hard",
+    "body": "Hi,\n\nI'm about to board a flight and need a quick favour. We are finalising a confidential acquisition and the notary requires a payment of 4,850 EUR today.\n\nPlease process the transfer as soon as possible — I'll send the invoice documentation when I land. Keep this between us for now, the deal is not public yet.\n\nCan you confirm once it's done? I'm reachable by email only.\n\nThanks,\nMichael\n\nSent from my iPhone",
+    "redFlags": [
+      "No link or attachment at all - the attack is pure social pressure, which makes filters useless",
+      "Display name shows the CEO, but the real address is an external domain (secure-mail-corp.com)",
+      "Requests secrecy (\"keep this between us\") to stop you from verifying",
+      "Unusual request: payments are never ordered like this in real processes",
+      "Creates time pressure and blocks other contact channels (\"email only\", \"boarding\")",
+      "\"Re:\" in the subject fakes an ongoing conversation that never happened"
+    ]
+  },
+  {
+    "id": 8,
+    "type": "EMAIL",
+    "subject": "Security alert: new sign-in from an unrecognised device",
+    "sender": "account-security-noreply@accountprotection.microsoft.com.id-8842.security-check.net",
+    "senderDisplay": "Microsoft Account Team",
+    "difficulty": "Hard",
+    "body": "Microsoft account\n\nUnusual sign-in activity\n\nWe detected a new sign-in to your Microsoft account.\n\nCountry/region: Russia\nIP address: 91.243.80.14\nDate: Yesterday, 23:47 (CET)\nPlatform: Windows 10\nBrowser: Chrome\n\nIf this was you, you can safely ignore this email.\n\nIf this wasn't you, your account may be compromised. Review your recent activity now:\n\nhttps://login.microsoft.com.id-8842.security-check.net/recent-activity\n\nThanks,\nThe Microsoft account team",
+    "redFlags": [
+      "Subdomain trick: the real domain is security-check.net - \"login.microsoft.com\" is only a subdomain prefix",
+      "Read domains from the right: the registrable domain comes directly before the first single \"/\"",
+      "Layout, wording and details (IP, platform, browser) copy real Microsoft alerts almost perfectly",
+      "Fear trigger: a scary foreign sign-in pushes you to click without thinking",
+      "Real security emails from Microsoft link only to microsoft.com addresses",
+      "Safest reaction: open account.microsoft.com yourself instead of clicking the link"
+    ]
+  },
+  {
+    "id": 9,
+    "type": "SMS",
+    "subject": "New device registered to your online banking",
+    "sender": "+49 152 2894 7713",
+    "senderDisplay": "Sparkasse",
+    "difficulty": "Hard",
+    "body": "Sparkasse: A new device (Samsung Galaxy S24) was registered for your online banking today at 14:32. If you did NOT authorise this, call our security hotline immediately: +49 152 2894 7713. Do not share your PIN by SMS.",
+    "redFlags": [
+      "No link at all - the trap is the phone number (callback phishing / vishing)",
+      "The \"security hotline\" is the scammer's own mobile number, not the bank's official one",
+      "A German bank hotline would never be a +49 152 mobile number",
+      "\"Do not share your PIN by SMS\" is fake security advice added to build trust",
+      "Specific details (device model, exact time) create false credibility",
+      "Safest reaction: call the number on the back of your bank card, never the one in the message"
+    ]
   }
 ]
