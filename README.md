@@ -85,7 +85,7 @@ results and time spent are persisted in `localStorage`.
 ## Project team
 
 | Name |
-| --------------------- | --------------- | ------------------------------------ |
+| --- |
 | Abdullah Aydın Lületci |
 | Öykü Akay |
 | Çağatay Emre Bingöl |
