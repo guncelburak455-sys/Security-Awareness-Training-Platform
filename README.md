@@ -84,10 +84,10 @@ results and time spent are persisted in `localStorage`.
 
 ## Project team
 
-| Name                  | Immatriculation | Email                                |
+| Name |
 | --------------------- | --------------- | ------------------------------------ |
-| Abdullah Aydın Lületci| 6824057         | abdullah.lueleci@study.thws.de       |
-| Öykü Akay             | 10004584        | oeykue.akay@study.thws.de            |
-| Çağatay Emre Bingöl   | 10013538        | cagatayemre.binguel@study.thws.de    |
-| Burak İnce            | 6824027         | burak.ince@study.thws.de             |
-| Berkant Demiroğlu     | 6824008         | berkant.demiroglu@study.thws.de      |
+| Abdullah Aydın Lületci |
+| Öykü Akay |
+| Çağatay Emre Bingöl |
+| Burak İnce |
+| Berkant Demiroğlu |
